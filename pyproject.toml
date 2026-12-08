@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "umohpyro-nuvion"
+dynamic = ["version"]
+description = "Unofficial typed Python client for the Nuvion API, sync and async"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "umohpyro" }]
+keywords = ["nuvion", "payments", "sdk"]
+dependencies = ["httpx>=0.23,<1"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Typing :: Typed",
+  "Framework :: AsyncIO",
+]
+
+[project.urls]
+Repository = "https://github.com/umohpyro/nuvion-python"
+Changelog = "https://github.com/umohpyro/nuvion-python/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "mypy>=1.4"]
+
+[tool.hatch.version]
+path = "src/nuvion/_client.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nuvion"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/nuvion", "tests", "CHANGELOG.md", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
+files = ["src/nuvion"]
