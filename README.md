@@ -226,12 +226,12 @@ In this SDK, rule 6 is applied to every write: the SDK retries only reads, inclu
 
 ## Other Nuvion SDKs and tools
 
-| Repository | Language |
-|---|---|
-| [`nuvion-node`](https://github.com/umohpyro/nuvion-node) | TypeScript |
-| [`nuvion-php`](https://github.com/umohpyro/nuvion-php) | PHP |
-| `nuvion-go` | Go |
-| `nuvion-rust` | Rust |
+| SDK | Language | Package |
+|---|---|---|
+| [`nuvion-node`](https://github.com/umohpyro/nuvion-node) | TypeScript and JavaScript (Node.js) | [`@umohpyro/nuvion`](https://www.npmjs.com/package/@umohpyro/nuvion) on npm: `npm install @umohpyro/nuvion` |
+| [`nuvion-php`](https://github.com/umohpyro/nuvion-php) | PHP | [`umohpyro/nuvion`](https://packagist.org/packages/umohpyro/nuvion) on Packagist: `composer require umohpyro/nuvion` |
+| `nuvion-go` | Go | Not built yet |
+| `nuvion-rust` | Rust | Not built yet |
 
 Also: the [corridor tester](https://corridors.umoh.name.ng), which runs each rail in the sandbox and shows every request and response, and the [Nuvion documentation](https://docs.nuvion.co).
 
