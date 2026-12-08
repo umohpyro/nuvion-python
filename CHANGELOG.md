@@ -2,6 +2,10 @@
 
 All notable changes are listed here. The project follows [semantic versioning](https://semver.org).
 
+## 0.1.1 - 2026-12-08
+
+- The README links to the changelog and licence now work on the PyPI page. No code changes.
+
 ## 0.1.0 - 2026-12-08
 
 First release.
