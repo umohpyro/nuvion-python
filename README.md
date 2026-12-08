@@ -204,7 +204,7 @@ NUVION_API_KEY=<sandbox key> python scripts/smoke.py   # every call against the 
 NUVION_API_KEY=<sandbox key> python scripts/readme_examples.py  # type checks and runs the examples in this README
 ```
 
-The smoke script sends small sandbox transfers, creates an account, counterparties and payment details, and registers a webhook that it deletes at the end. `--entities` also creates and updates two child entities. To receive the deliveries, point a public HTTPS URL at port 8787 (for example `cloudflared tunnel --url http://localhost:8787`) and set `SMOKE_WEBHOOK_URL`. The webhook tests use real sandbox deliveries saved in `tests/fixtures/webhooks.json`. See [CHANGELOG.md](CHANGELOG.md) for changes.
+The smoke script sends small sandbox transfers, creates an account, counterparties and payment details, and registers a webhook that it deletes at the end. `--entities` also creates and updates two child entities. To receive the deliveries, point a public HTTPS URL at port 8787 (for example `cloudflared tunnel --url http://localhost:8787`) and set `SMOKE_WEBHOOK_URL`. The webhook tests use real sandbox deliveries saved in `tests/fixtures/webhooks.json`. See [CHANGELOG.md](https://github.com/umohpyro/nuvion-python/blob/main/CHANGELOG.md) for changes.
 
 ## The rules every Nuvion SDK follows
 
@@ -245,4 +245,4 @@ Also: the [corridor tester](https://corridors.umoh.name.ng), which runs each rai
 
 ## Disclaimer
 
-This is an independent project and not an official Nuvion product. Versions before 1.0 may change. Try it in the sandbox before you use it with production money. It is released under the [MIT licence](LICENSE).
+This is an independent project and not an official Nuvion product. Versions before 1.0 may change. Try it in the sandbox before you use it with production money. It is released under the [MIT licence](https://github.com/umohpyro/nuvion-python/blob/main/LICENSE).
