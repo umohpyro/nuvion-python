@@ -1,5 +1,5 @@
 # Publishes to PyPI with trusted publishing (OIDC): no PyPI token is stored anywhere.
-# One-time setup on PyPI: add a trusted publisher for project umohpyro-nuvion, owner umohpyro, repository
+# One-time setup on PyPI: add a trusted publisher for project nuvion-python, owner umohpyro, repository
 # nuvion-python, workflow publish.yml, environment pypi. Then push a tag that matches the version:
 #   git tag v0.1.0 && git push origin v0.1.0
 # PyPI attaches attestations to the files by itself.

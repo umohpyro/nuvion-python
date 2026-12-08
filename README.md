@@ -6,9 +6,9 @@ Typed Python client for the Nuvion API, sync and async. It covers the same API a
 
 ## Package
 
-- **Name:** `umohpyro-nuvion` on PyPI, imported as `nuvion`. PyPI has no scopes, so a bare `nuvion` would imply an official package.
+- **Name:** `nuvion-python` on PyPI, imported as `nuvion`. It is an unofficial package; a bare `nuvion` is left for Nuvion.
 - **Runtime:** Python 3.9 or later. One dependency, [`httpx`](https://www.python-httpx.org), which gives both the synchronous and the asynchronous client. Type hints ship with a `py.typed` marker.
-- **Install (once published):** `pip install umohpyro-nuvion`
+- **Install (once published):** `pip install nuvion-python`
 
 ## Use
 

@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "umohpyro-nuvion"
+name = "nuvion-python"
 dynamic = ["version"]
 description = "Unofficial typed Python client for the Nuvion API, sync and async"
 readme = "README.md"
