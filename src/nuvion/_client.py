@@ -25,7 +25,7 @@ from ._resources import (
     Webhooks,
 )
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 
 #: Both environments issue keys that start with ``nv_live_``, so the key cannot say which one it is for.
 HOSTS = {

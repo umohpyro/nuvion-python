@@ -1,6 +1,6 @@
 # Nuvion for Python
 
-> **Status: 0.1.0, on PyPI.** Every call below is unit tested and has been run against the Nuvion sandbox, with both the sync and the async client, except the Interac funding session and the production environment (see [Not yet tested](#not-yet-tested)). It is an **unofficial** project and is not endorsed by Nuvion.
+> **Status: 0.1.1, on PyPI.** Every call below is unit tested and has been run against the Nuvion sandbox, with both the sync and the async client, except the Interac funding session and the production environment (see [Not yet tested](#not-yet-tested)). It is an **unofficial** project and is not endorsed by Nuvion.
 
 Typed Python client for the Nuvion API, sync and async. It covers the same API as the other Nuvion SDKs, with the conventions of Python developers.
 
