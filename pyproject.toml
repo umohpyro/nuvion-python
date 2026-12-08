@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling>=1.24"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
@@ -8,6 +8,8 @@ dynamic = ["version"]
 description = "Unofficial typed Python client for the Nuvion API, sync and async"
 readme = "README.md"
 requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "umohpyro" }]
 keywords = ["nuvion", "payments", "sdk"]
 dependencies = ["httpx>=0.23,<1"]
@@ -34,7 +36,7 @@ path = "src/nuvion/_client.py"
 packages = ["src/nuvion"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/nuvion", "tests", "CHANGELOG.md", "README.md"]
+include = ["src/nuvion", "tests", "CHANGELOG.md", "README.md", "LICENSE"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

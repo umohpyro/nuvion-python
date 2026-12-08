@@ -15,3 +15,4 @@ First release.
 - Amounts must be integers in the smallest unit, anywhere in a request body, and are checked before anything is sent.
 - Python 3.9 or later, typed, with a `py.typed` marker.
 - Run against the Nuvion sandbox, except the Interac funding session and production.
+- MIT licence.

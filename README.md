@@ -245,4 +245,4 @@ Also: the [corridor tester](https://corridors.umoh.name.ng), which runs each rai
 
 ## Disclaimer
 
-This is an independent project and not an official Nuvion product. Versions before 1.0 may change. Try it in the sandbox before you use it with production money. The licence will be added with the first release.
+This is an independent project and not an official Nuvion product. Versions before 1.0 may change. Try it in the sandbox before you use it with production money. It is released under the [MIT licence](LICENSE).
