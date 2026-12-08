@@ -1,14 +1,14 @@
 # Nuvion for Python
 
-> **Status: 0.1.0, not published yet.** Every call below is unit tested and has been run against the Nuvion sandbox, with both the sync and the async client, except the Interac funding session and the production environment (see [Not yet tested](#not-yet-tested)). It is an **unofficial** project and is not endorsed by Nuvion.
+> **Status: 0.1.0, on PyPI.** Every call below is unit tested and has been run against the Nuvion sandbox, with both the sync and the async client, except the Interac funding session and the production environment (see [Not yet tested](#not-yet-tested)). It is an **unofficial** project and is not endorsed by Nuvion.
 
 Typed Python client for the Nuvion API, sync and async. It covers the same API as the other Nuvion SDKs, with the conventions of Python developers.
 
 ## Package
 
-- **Name:** `umohpyro-nuvion` on PyPI, imported as `nuvion`. PyPI has no scopes, so a bare `nuvion` would imply an official package.
+- **Name:** [`umohpyro-nuvion`](https://pypi.org/project/umohpyro-nuvion/) on PyPI, imported as `nuvion`. PyPI has no scopes, so a bare `nuvion` would imply an official package.
 - **Runtime:** Python 3.9 or later. One dependency, [`httpx`](https://www.python-httpx.org), which gives both the synchronous and the asynchronous client. Type hints ship with a `py.typed` marker.
-- **Install (once published):** `pip install umohpyro-nuvion`
+- **Install:** `pip install umohpyro-nuvion`
 
 ## Use
 
@@ -241,7 +241,7 @@ Also: the [corridor tester](https://corridors.umoh.name.ng), which runs each rai
 - [x] First release endpoints, each checked against the sandbox (Interac still to run)
 - [x] Webhook verification, with tests built from real signed events
 - [x] README examples that run, and a changelog
-- [ ] Publish version 0.1.0
+- [x] Publish version 0.1.0
 
 ## Disclaimer
 
