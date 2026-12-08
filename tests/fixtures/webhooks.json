@@ -1,0 +1,36 @@
+{
+  "note": "Real sandbox deliveries, as received, to a webhook that was then deleted. The secret below belonged to that sandbox webhook only and no longer verifies anything Nuvion sends; it is kept so the tests can check real signatures.",
+  "secret": "nv_wsk_61628d6e56c5e4ff86fda19709c69a00f223e80153ed2ece570ed57f89665093",
+  "deliveries": [
+    {
+      "event": "accounts.created",
+      "timestamp": "2026-12-08T15:40:51.967Z",
+      "signature": "8ca8cd9cdf8c772debd6804423c1fe93a8b12afcf8bbb04b4a6cb4b81efadcb3",
+      "body": "{\"event\":\"accounts.created\",\"data\":{\"account\":{\"id\":\"01M9B51588AJ5TGZG4SCGV5WHZ\",\"entity_id\":\"01M5CVCVQ131GQ5Y86VX4H8JMB\",\"type\":\"checking\",\"currency\":\"GBP\",\"display_name\":\"nuvion-node smoke 1796744448422\",\"config\":{\"overdraft_limit\":0,\"balance_next_refresh\":0,\"is_overdraftable\":false,\"balance_refresh_interval\":15},\"balance\":{\"available\":0,\"current\":0,\"overdraft_used\":0},\"stablecoin_assets\":{},\"system_meta\":{\"maintenance_fee_billing_mode\":\"direct\",\"fee_exclusions\":{}},\"created\":1796744451336,\"updated\":1796744451336,\"deleted\":0,\"meta\":{},\"nuvion_ban\":\"0012678002\"},\"entity_impact\":{\"entity_id\":\"01M5CVCVQ131GQ5Y86VX4H8JMB\",\"total_accounts\":144,\"account_type\":[\"checking\"],\"default_account_set\":true}}}"
+    },
+    {
+      "event": "account_details.created",
+      "timestamp": "2026-12-08T15:41:04.105Z",
+      "signature": "5f3ecb6cf8ea9267514d34f001d19962f514cd41b314ac34b0e60cbcd0d06ee7",
+      "body": "{\"event\":\"account_details.created\",\"data\":{\"account_details\":{\"id\":\"01M9B51HC3T4DPG8FRDDY6S452\",\"entity_id\":\"01M5CVCVQ131GQ5Y86VX4H8JMB\",\"account_id\":\"01M9B51588AJ5TGZG4SCGV5WHZ\",\"issuer\":{\"code\":\"NUV\",\"name\":\"NUV\",\"short_name\":\"NUV\"},\"config\":{\"outflow_enabled\":true,\"inflow_enabled\":true,\"outflow_allowed_counterparties\":[],\"inflow_allowed_counterparties\":[]},\"status\":\"pending\",\"asset_type\":\"fiat\",\"beneficiary_name\":\"Test Academy LLC\",\"currency\":\"GBP\",\"created\":1796744463747,\"updated\":1796744463747,\"deleted\":0,\"name\":\"Test Academy LLC\",\"meta\":{}}}}"
+    },
+    {
+      "event": "outflows.created",
+      "timestamp": "2026-12-08T15:41:27.095Z",
+      "signature": "87da6e14662acbf64b154034de42e9979b3800168c785b558e95ca2fcadbd47e",
+      "body": "{\"event\":\"outflows.created\",\"data\":{\"id\":\"01M9B527X3GJ9MWF7G5YEHRZJ8\",\"amount\":100,\"currency\":\"GBP\",\"unique_reference\":\"nuvion-node-smoke-bank-dc394757\",\"counterparty_id\":\"01M9B51R8M407CF8B2ZFZ73NNW\",\"account_id\":\"01M5W7X1MQV33RVR8EJMTVHS4Z\",\"entity_id\":\"01M5CVCVQ131GQ5Y86VX4H8JMB\",\"status\":\"new\",\"status_reason\":\"payment_initiated\",\"narration\":\"nuvion-node smoke bank\",\"type\":\"outflow\",\"payment_type\":\"bank-transfer\",\"applicable_fee\":10,\"meta\":{\"provider_reference\":null},\"account\":{\"meta\":{\"probe\":\"funded\"},\"id\":\"01M5W7X1MQV33RVR8EJMTVHS4Z\",\"display_name\":\"GBP Test Probe Again\"},\"created\":1796744486819,\"updated\":1796744486819}}"
+    },
+    {
+      "event": "outflows.completed",
+      "timestamp": "2026-12-08T15:41:32.887Z",
+      "signature": "6b31ff0868016859beff95c74d2d8dadb5cc56b08e63d53667e5c61ae6ee5911",
+      "body": "{\"event\":\"outflows.completed\",\"data\":{\"id\":\"01M9B527X3GJ9MWF7G5YEHRZJ8\",\"amount\":100,\"currency\":\"GBP\",\"unique_reference\":\"nuvion-node-smoke-bank-dc394757\",\"counterparty_id\":\"01M9B51R8M407CF8B2ZFZ73NNW\",\"account_id\":\"01M5W7X1MQV33RVR8EJMTVHS4Z\",\"entity_id\":\"01M5CVCVQ131GQ5Y86VX4H8JMB\",\"status\":\"successful\",\"status_reason\":\"processing_complete\",\"narration\":\"nuvion-node smoke bank\",\"type\":\"outflow\",\"payment_type\":\"bank-transfer\",\"applicable_fee\":10,\"meta\":{\"provider_reference\":\"88c06e46-bef2-4fdc-9ede-9d6b303afee8\"},\"account\":{\"meta\":{\"probe\":\"funded\"},\"id\":\"01M5W7X1MQV33RVR8EJMTVHS4Z\",\"display_name\":\"GBP Test Probe Again\"},\"created\":1796744486819,\"updated\":1796744492471}}"
+    },
+    {
+      "event": "inflows.completed",
+      "timestamp": "2026-12-08T15:41:46.500Z",
+      "signature": "bae929f01e6c3a96e24c3b1567cb09e81f3f98341c68a0e6447c0fc284aab649",
+      "body": "{\"event\":\"inflows.completed\",\"data\":{\"id\":\"01M9B52RWC0FPJB4FSC564X6S7\",\"amount\":100,\"currency\":\"GBP\",\"unique_reference\":\"book-transfer-inflow-for-nuvion-node-smoke-book-29b94dd5\",\"counterparty_id\":\"01M5W7X1MQV33RVR8EJMTVHS4Z\",\"account_id\":\"01M9B51588AJ5TGZG4SCGV5WHZ\",\"entity_id\":\"01M5CVCVQ131GQ5Y86VX4H8JMB\",\"status\":\"successful\",\"status_reason\":\"processing_complete\",\"narration\":\"nuvion-node smoke book\",\"type\":\"inflow\",\"payment_type\":\"book-transfer\",\"applicable_fee\":0,\"meta\":{\"provider_reference\":null},\"account\":{\"meta\":{},\"id\":\"01M9B51588AJ5TGZG4SCGV5WHZ\",\"display_name\":\"nuvion-node smoke 1796744448422 renamed\"},\"created\":1796744504204,\"updated\":1796744505739}}"
+    }
+  ]
+}
