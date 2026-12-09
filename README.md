@@ -88,16 +88,18 @@ session = nuvion.funding_sessions.create(
     currency="GBP",
     country_code="GB",
     funding_type="open-banking",
-    redirect_url="https://shop.example/paid",
+    redirect_url="https://shop.example/return",
     unique_reference=f"order-{order_id}",
     narration=f"Order {order_id}",
 )
 print(session["checkout_url"])        # send the customer here
 
 # Later, read it back rather than trusting the redirect.
-status = nuvion.funding_sessions.get(session["id"])["status"]  # awaiting_user, settled, failed, expired, ...
+status = nuvion.funding_sessions.get(session["id"])["status"]  # awaiting_user, processing, pending_settlement, settled, failed, expired, cancelled
 print(status)
 ```
+
+The customer comes back to `redirect_url` after paying, and also after pressing Cancel or a failed attempt, so the return page cannot assume the payment went through. Read the session with `funding_sessions.get` and act on its `status`: `settled` is paid, `processing` and `pending_settlement` are still on their way, and `awaiting_user`, `failed`, `expired` and `cancelled` are not paid.
 
 ### Child entities
 
