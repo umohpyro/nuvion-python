@@ -16,6 +16,8 @@ from ._resources import (
     Accounts,
     AsyncTransfers,
     BankCodes,
+    Documents,
+    Rfis,
     Counterparties,
     Entities,
     FundingSessions,
@@ -238,6 +240,8 @@ class Nuvion(_Core):
         self.funding_sessions = FundingSessions(self)
         self.entities = Entities(self)
         self.bank_codes = BankCodes(self)
+        self.rfis = Rfis(self)
+        self.documents = Documents(self)
         self.webhooks = Webhooks(self)
 
     def request(
@@ -334,6 +338,8 @@ class AsyncNuvion(_Core):
         self.funding_sessions = FundingSessions(self)
         self.entities = Entities(self)
         self.bank_codes = BankCodes(self)
+        self.rfis = Rfis(self)
+        self.documents = Documents(self)
         self.webhooks = Webhooks(self)
 
     async def request(

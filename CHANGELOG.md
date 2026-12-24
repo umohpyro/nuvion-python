@@ -2,6 +2,12 @@
 
 All notable changes are listed here. The project follows [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- Zelle and Alipay payouts: the `wallet-transfer` payment type and payment method.
+- Requests for information: list, get and respond.
+- KYC document upload (`POST /documents`), which answering a document request needs.
+
 ## 0.1.1 - 2026-12-08
 
 - The README links to the changelog and licence now work on the PyPI page. No code changes.
