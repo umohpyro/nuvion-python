@@ -1,6 +1,6 @@
 # Nuvion for Python
 
-> **Status: 0.3.0, on PyPI.** Every call below is unit tested and has been run against the Nuvion sandbox, with both the sync and the async client, except the Interac funding session and the production environment (see [Not yet tested](#not-yet-tested)). It is an **unofficial** project and is not endorsed by Nuvion. Also not yet run: getting and answering a request for information, and the document upload.
+> **Status: 0.4.0, on PyPI.** Every call below is unit tested; the calls up to 0.3 have been run against the Nuvion sandbox, with both the sync and the async client, except the Interac funding session and the production environment (see [Not yet tested](#not-yet-tested)). It is an **unofficial** project and is not endorsed by Nuvion. The writes new in 0.4.0 (cards and the rest) are unit tested but were run against the sandbox with the Node SDK, not this one; creating a card funding account and a successful submission for review have not been run at all.
 
 Typed Python client for the Nuvion API, sync and async. It covers the same API as the other Nuvion SDKs, with the conventions of Python developers.
 
