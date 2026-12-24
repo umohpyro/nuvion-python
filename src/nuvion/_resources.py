@@ -72,6 +72,13 @@ class Accounts(_Resource[R, I]):
         """One month, or a range within one month. The next page's cursor is ``pagination.next_cursor``."""
         return self._get(f"/accounts/{_id(account_id)}/statements", query)
 
+    def delete(self, account_id: str, **params: Any) -> R:
+        """
+        The balance must be zero first; Nuvion answers 500 otherwise. Cards on the account stay active. ``entity_id``
+        goes in the body: Nuvion ignores it in the query on a DELETE.
+        """
+        return self._send("DELETE", f"/accounts/{_id(account_id)}", params or None)
+
 
 class AccountDetails(_Resource[R, I]):
     """
@@ -115,6 +122,20 @@ class Counterparties(_Resource[R, I]):
 
     def update(self, counterparty_id: str, **params: Any) -> R:
         return self._send("PATCH", f"/counterparties/{_id(counterparty_id)}", params)
+
+    def deactivate(self, counterparty_id: str, **params: Any) -> R:
+        """
+        Cannot be undone through the API. Nuvion still accepts transfers to an inactive counterparty, so check its
+        ``status`` before you pay it.
+        """
+        return self._send("POST", f"/counterparties/{_id(counterparty_id)}/deactivate", params or None)
+
+    def payment_details(self, counterparty_id: str, **query: Any) -> R:
+        """Oldest first, 20 a page. Filters: ``scheme``, ``currency``, ``country``, ``account_number``."""
+        return self._get(f"/counterparties/{_id(counterparty_id)}/payment-details", query)
+
+    def all_payment_details(self, counterparty_id: str, **query: Any) -> I:
+        return self._c._paginate(f"/counterparties/{_id(counterparty_id)}/payment-details", query)
 
 
 class PaymentDetails(_Resource[R, I]):
@@ -352,6 +373,16 @@ class Entities(_Resource[R, I]):
     def update_business(self, entity_id: str, **params: Any) -> R:
         return self._send("PATCH", f"/business-entities/{_id(entity_id)}", params)
 
+    def onboarding_progress(self, entity_id: str) -> R:
+        """What is still missing before an entity can be submitted for review."""
+        _id(entity_id)
+        return self._get("/onboarding-progress", {"entity_id": entity_id})
+
+    def submit_for_review(self, entity_id: str) -> R:
+        """Sends an ``incomplete`` entity for KYC or KYB review."""
+        _id(entity_id)
+        return self._send("POST", "/onboarding-submissions", {"entity_id": entity_id})
+
 
 class BankCodes(_Resource[R, I]):
     def get(self, country: str) -> R:
@@ -378,6 +409,76 @@ class Rfis(_Resource[R, I]):
         on its own. Upload any files with ``documents.upload`` first.
         """
         return self._send("PATCH", f"/rfis/{_id(rfi_id)}", params)
+
+
+class Cards(_Resource[R, I]):
+    def create_disposable(self, **params: Any) -> R:
+        """
+        A single-use card. Each call debits a creation fee and is not idempotent: after a failure, ``list`` the
+        account's cards before you try again.
+        """
+        return self._send("POST", "/disposable-cards", params)
+
+    def create_virtual(self, **params: Any) -> R:
+        """A reusable card. Fee and retry rules as for ``create_disposable``."""
+        return self._send("POST", "/virtual-cards", params)
+
+    def creation_fee(self, account_id: str, **query: Any) -> R:
+        """The fee, in the smallest unit, to create a card from this account. ``currency`` is required."""
+        return self._get(f"/card-creation-fee/{_id(account_id)}", query)
+
+    def list(self, **query: Any) -> R:
+        """Newest first, under ``cards`` with ``pagination``. Filter: ``account_id``."""
+        return self._get("/cards", query)
+
+    def all(self, **query: Any) -> I:
+        # shortcut: Nuvion's later card pages come back empty, so ask for the most one page holds; more than 100 cards
+        # need a filter by account_id until that is fixed.
+        return self._c._paginate("/cards", {"limit": 100, **query})
+
+    def get(self, card_id: str, **query: Any) -> R:
+        """The answer holds the card ``number`` and ``cvv``: never log or store them."""
+        return self._get(f"/card-details/{_id(card_id)}", query)
+
+    def transactions(self, card_id: str, **query: Any) -> R:
+        """Under ``payments`` with ``pagination``."""
+        return self._get(f"/card-transactions/{_id(card_id)}", query)
+
+    def all_transactions(self, card_id: str, **query: Any) -> I:
+        return self._c._paginate(f"/card-transactions/{_id(card_id)}", query)
+
+    def freeze(self, card_id: str, **params: Any) -> R:
+        return self._send("PATCH", f"/card-details/{_id(card_id)}/freeze", params or None)
+
+    def unfreeze(self, card_id: str, **params: Any) -> R:
+        return self._send("PATCH", f"/card-details/{_id(card_id)}/unfreeze", params or None)
+
+    def reassign(self, card_id: str, **params: Any) -> R:
+        """Moves the card to another account (``account_id``) of the same entity."""
+        return self._send("PATCH", f"/cards/{_id(card_id)}/account", params)
+
+    def delete(self, card_id: str, **params: Any) -> R:
+        """Cannot be undone."""
+        return self._send("DELETE", f"/card-details/{_id(card_id)}", params or None)
+
+
+class CardFundingAccount(_Resource[R, I]):
+    """
+    The account that funds just-in-time card transactions. Beta, sandbox only, one per business. Read it with
+    ``accounts.get``.
+    """
+
+    def create(self, **params: Any) -> R:
+        return self._send("POST", "/card-funding-account", params)
+
+    def update(self, account_id: str, **params: Any) -> R:
+        return self._send("PATCH", f"/card-funding-account/{_id(account_id)}", params)
+
+
+class BusinessCategories(_Resource[R, I]):
+    def list(self, **query: Any) -> R:
+        """Every category in one answer (about 80 KB), so cache it. Filters: ``code``, ``search``."""
+        return self._get("/business-categories", query)
 
 
 class Documents(_Resource[R, I]):
@@ -408,6 +509,10 @@ class Webhooks(_Resource[R, I]):
     def delete(self, webhook_id: str, **params: Any) -> R:
         """``entity_id`` goes in the body: Nuvion ignores it in the query on a DELETE and uses the key's own entity."""
         return self._send("DELETE", f"/entity-webhooks/{_id(webhook_id)}", params or None)
+
+    def test(self, **params: Any) -> R:
+        """One test delivery to an endpoint. Nuvion's answer is the delivery log."""
+        return self._send("POST", "/webhook-tests", params)
 
     def logs(self, **query: Any) -> R:
         """Delivery attempts, newest first. Filters: ``entity_webhook_id``, ``event_id``, ``created_from``, ``created_to``."""
