@@ -146,7 +146,7 @@ class Transfers(_Resource[R, I]):
     def create(self, **params: Any) -> R:
         """
         Sends money: ``payment_type`` picks the rail (``bank-transfer``, ``momo-transfer``, ``stablecoin-transfer``,
-        ``book-transfer``). Sent once and never retried. Prefer ``send``, which finds out what happened when the
+        ``book-transfer``, ``wallet-transfer`` for Zelle and Alipay). Sent once and never retried. Prefer ``send``, which finds out what happened when the
         answer is lost.
         """
         return self._send("POST", "/transfers", params)
@@ -357,6 +357,33 @@ class BankCodes(_Resource[R, I]):
     def get(self, country: str) -> R:
         """The banks of a country (ISO 3166 alpha-2, such as ``"NG"``), with the codes a bank payment detail needs."""
         return self._get(f"/bank-codes/{_id(country)}", {})
+
+
+class Rfis(_Resource[R, I]):
+    """Requests for information: what Nuvion needs before it can continue onboarding or a held payment."""
+
+    def get(self, rfi_id: str, **query: Any) -> R:
+        return self._get(f"/rfis/{_id(rfi_id)}", query)
+
+    def list(self, **query: Any) -> R:
+        """One page, newest first. Filters: ``status``, ``resource_type``, ``resource_id``, ``group_id``."""
+        return self._get("/rfis", query)
+
+    def all(self, **query: Any) -> I:
+        return self._c._paginate("/rfis", query)
+
+    def respond(self, rfi_id: str, **params: Any) -> R:
+        """
+        Answers an ``open`` request: ``information``, ``response_fields`` or ``document_ids``, or ``cannot_respond``
+        on its own. Upload any files with ``documents.upload`` first.
+        """
+        return self._send("PATCH", f"/rfis/{_id(rfi_id)}", params)
+
+
+class Documents(_Resource[R, I]):
+    def upload(self, **params: Any) -> R:
+        """``entity_id``, ``key``, ``file`` (base64), ``file_back``, ``description``, ``meta``, ``link_to_identity``."""
+        return self._send("POST", "/documents", params)
 
 
 class Webhooks(_Resource[R, I]):

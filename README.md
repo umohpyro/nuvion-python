@@ -61,7 +61,7 @@ try:
         payment_detail_id=payment_detail_id,
         amount=250,                    # 2.50 GBP; a float or Decimal is refused before sending
         currency="GBP",
-        payment_type="bank-transfer",  # or "momo-transfer", "stablecoin-transfer", "book-transfer"
+        payment_type="bank-transfer",  # or "momo-transfer", "stablecoin-transfer", "book-transfer", "wallet-transfer"
         narration=f"Refund for order {order_id}",
         unique_reference=reference,
     )
@@ -179,6 +179,8 @@ Pass the body before any JSON parsing: `request.get_data()` in Flask, `await req
 | Funding sessions | `create`, `get`, `list`, `all`, `update` (Interac) |
 | Entities | `get`, `list`, `all`, `create_individual`, `update_individual`, `create_business`, `update_business` |
 | Bank codes | `get(country)` |
+| Requests for information (`rfis`) | `get` `list` `all` `respond` |
+| KYC documents (`documents`) | `upload` |
 | Webhooks | `create`, `get`, `list`, `all`, `update`, `delete`, `logs`, `all_logs`, and `verify_webhook`, `verify_signature`, `retrieve_event_record` |
 
 Notes from the sandbox:
