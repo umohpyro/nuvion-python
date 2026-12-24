@@ -16,6 +16,9 @@ from ._resources import (
     Accounts,
     AsyncTransfers,
     BankCodes,
+    BusinessCategories,
+    CardFundingAccount,
+    Cards,
     Documents,
     Rfis,
     Counterparties,
@@ -27,7 +30,7 @@ from ._resources import (
     Webhooks,
 )
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 
 #: Both environments issue keys that start with ``nv_live_``, so the key cannot say which one it is for.
 HOSTS = {
@@ -200,6 +203,10 @@ def _event_target(event: Mapping[str, Any]) -> Tuple[str, str, Dict[str, str]]:
     return kinds[group], record_id, query
 
 
+def _records(page: Mapping[str, Any]) -> Any:
+    return page.get("data") or page.get("cards") or page.get("payments") or []
+
+
 class Nuvion(_Core):
     """
     The Nuvion API client.
@@ -242,6 +249,9 @@ class Nuvion(_Core):
         self.bank_codes = BankCodes(self)
         self.rfis = Rfis(self)
         self.documents = Documents(self)
+        self.cards = Cards(self)
+        self.card_funding_account = CardFundingAccount(self)
+        self.business_categories = BusinessCategories(self)
         self.webhooks = Webhooks(self)
 
     def request(
@@ -276,8 +286,9 @@ class Nuvion(_Core):
         q = dict(query)
         while True:
             page = self.request("GET", path, query=q) or {}
-            yield from page.get("data") or []
-            p = (page.get("meta") or {}).get("pagination") or {}
+            # The card lists name their records `cards` and `payments`, with `pagination` beside them.
+            yield from _records(page)
+            p = (page.get("meta") or {}).get("pagination") or page.get("pagination") or {}
             cursor = p.get("next_cursor")
             # has_next is the signal; a cursor alone is not.
             if not p.get("has_next") or not isinstance(cursor, str) or cursor == "":
@@ -340,6 +351,9 @@ class AsyncNuvion(_Core):
         self.bank_codes = BankCodes(self)
         self.rfis = Rfis(self)
         self.documents = Documents(self)
+        self.cards = Cards(self)
+        self.card_funding_account = CardFundingAccount(self)
+        self.business_categories = BusinessCategories(self)
         self.webhooks = Webhooks(self)
 
     async def request(
@@ -371,9 +385,9 @@ class AsyncNuvion(_Core):
         q = dict(query)
         while True:
             page = await self.request("GET", path, query=q) or {}
-            for record in page.get("data") or []:
+            for record in _records(page):
                 yield record
-            p = (page.get("meta") or {}).get("pagination") or {}
+            p = (page.get("meta") or {}).get("pagination") or page.get("pagination") or {}
             cursor = p.get("next_cursor")
             if not p.get("has_next") or not isinstance(cursor, str) or cursor == "":
                 return

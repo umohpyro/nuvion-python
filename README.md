@@ -1,6 +1,6 @@
 # Nuvion for Python
 
-> **Status: 0.3.0, on PyPI.** Every call below is unit tested and has been run against the Nuvion sandbox, with both the sync and the async client, except the Interac funding session and the production environment (see [Not yet tested](#not-yet-tested)). It is an **unofficial** project and is not endorsed by Nuvion. Also not yet run: getting and answering a request for information, and the document upload.
+> **Status: 0.4.0, on PyPI.** Every call below is unit tested; the calls up to 0.3 have been run against the Nuvion sandbox, with both the sync and the async client, except the Interac funding session and the production environment (see [Not yet tested](#not-yet-tested)). It is an **unofficial** project and is not endorsed by Nuvion. The writes new in 0.4.0 (cards and the rest) are unit tested but were run against the sandbox with the Node SDK, not this one; creating a card funding account and a successful submission for review have not been run at all.
 
 Typed Python client for the Nuvion API, sync and async. It covers the same API as the other Nuvion SDKs, with the conventions of Python developers.
 
@@ -170,18 +170,21 @@ Pass the body before any JSON parsing: `request.get_data()` in Flask, `await req
 
 | Area | Methods |
 |---|---|
-| Accounts | `create`, `get`, `list`, `all`, `update`, `statements` |
+| Accounts | `create`, `get`, `list`, `all`, `update`, `delete`, `statements` |
 | Account details | `create`, `get`, `list` |
-| Counterparties | `create`, `get`, `list`, `all`, `update` |
+| Counterparties | `create`, `get`, `list`, `all`, `update`, `deactivate`, `payment_details`, `all_payment_details` |
 | Payment details | `create`, `get`, `update` |
 | FX quotes | `create`, `get` |
 | Transfers | `send`, `create` (bank, mobile money, stablecoin, book), `get`, `list`, `all` |
 | Funding sessions | `create`, `get`, `list`, `all`, `update` (Interac) |
-| Entities | `get`, `list`, `all`, `create_individual`, `update_individual`, `create_business`, `update_business` |
+| Entities | `get`, `list`, `all`, `create_individual`, `update_individual`, `create_business`, `update_business`, `onboarding_progress`, `submit_for_review` |
 | Bank codes | `get(country)` |
+| Business categories | `list` |
+| Cards | `create_disposable`, `create_virtual`, `creation_fee`, `list`, `all`, `get`, `transactions`, `all_transactions`, `freeze`, `unfreeze`, `reassign`, `delete` |
+| Card funding account (beta, sandbox only) | `create`, `update` |
 | Requests for information (`rfis`) | `get` `list` `all` `respond` |
 | KYC documents (`documents`) | `upload` |
-| Webhooks | `create`, `get`, `list`, `all`, `update`, `delete`, `logs`, `all_logs`, and `verify_webhook`, `verify_signature`, `retrieve_event_record` |
+| Webhooks | `create`, `get`, `list`, `all`, `update`, `delete`, `test`, `logs`, `all_logs`, and `verify_webhook`, `verify_signature`, `retrieve_event_record` |
 
 Notes from the sandbox:
 
@@ -191,7 +194,9 @@ Notes from the sandbox:
 - The account details list sends no `next_cursor`, so it has no `all()`. Ask for up to 100 with `limit`, or filter by `account_id`.
 - Creating a counterparty is not deduplicated by Nuvion, so it is sent once, like every write.
 
-**Later:** cards, payment intents and refunds, capital, business categories.
+**Later:** payment intents and refunds, capital.
+
+Creating a card debits a fee and Nuvion does not deduplicate it, so it is sent once. The card lists answer `{ cards, pagination }` and `{ payments, pagination }`, not the usual `data` and `meta`. In the sandbox, the second page of the card list comes back empty, so `all` asks for 100 cards a page: beyond 100, filter by `account_id`. After a failure, list the account's cards before you try again.
 
 ### Not yet tested
 

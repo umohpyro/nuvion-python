@@ -2,6 +2,11 @@
 
 All notable changes are listed here. The project follows [semantic versioning](https://semver.org).
 
+## 0.4.0 - 2026-12-24
+
+- Add cards, the card funding account (beta) and business categories.
+- Add `accounts.delete`, `counterparties.deactivate`, `counterparties.payment_details`, `entities.onboarding_progress`, `entities.submit_for_review` and `webhooks.test`.
+
 ## 0.3.0 - 2026-12-24
 
 - Zelle and Alipay payouts: the `wallet-transfer` payment type and payment method.
