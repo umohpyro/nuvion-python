@@ -2,7 +2,7 @@
 
 All notable changes are listed here. The project follows [semantic versioning](https://semver.org).
 
-## Unreleased
+## 0.3.0 - 2026-12-24
 
 - Zelle and Alipay payouts: the `wallet-transfer` payment type and payment method.
 - Requests for information: list, get and respond.
