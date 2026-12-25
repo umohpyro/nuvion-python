@@ -9,6 +9,7 @@ Typed Python client for the Nuvion API, sync and async. It covers the same API a
 - **Name:** [`umohpyro-nuvion`](https://pypi.org/project/umohpyro-nuvion/) on PyPI, imported as `nuvion`. PyPI has no scopes, so a bare `nuvion` would imply an official package.
 - **Runtime:** Python 3.9 or later. One dependency, [`httpx`](https://www.python-httpx.org), which gives both the synchronous and the asynchronous client. Type hints ship with a `py.typed` marker.
 - **Install:** `pip install umohpyro-nuvion`
+- **Example:** a [payout desk](https://nuvion-python.umoh.name.ng) you can try with your sandbox key ([source](https://github.com/umohpyro/nuvion-python-example)).
 
 ## Use
 
@@ -240,7 +241,7 @@ In this SDK, rule 6 is applied to every write: the SDK retries only reads, inclu
 | [`nuvion-node`](https://github.com/umohpyro/nuvion-node) | TypeScript and JavaScript (Node.js) | [`@umohpyro/nuvion`](https://www.npmjs.com/package/@umohpyro/nuvion) on npm: `npm install @umohpyro/nuvion` |
 | [`nuvion-php`](https://github.com/umohpyro/nuvion-php) | PHP | [`umohpyro/nuvion`](https://packagist.org/packages/umohpyro/nuvion) on Packagist: `composer require umohpyro/nuvion` |
 | [`nuvion-go`](https://github.com/umohpyro/nuvion-go) | Go | [`nuvion-go`](https://pkg.go.dev/github.com/umohpyro/nuvion-go): `go get github.com/umohpyro/nuvion-go`, with a [live example](https://nuvion-go.umoh.name.ng) |
-| [`nuvion-rust`](https://github.com/umohpyro/nuvion-rust) | Rust | [`nuvion-unofficial`](https://crates.io/crates/nuvion-unofficial) on crates.io: `cargo add nuvion-unofficial` |
+| [`nuvion-rust`](https://github.com/umohpyro/nuvion-rust) | Rust | [`nuvion-unofficial`](https://crates.io/crates/nuvion-unofficial) on crates.io: `cargo add nuvion-unofficial`, with a [live example](https://nuvion-rust.umoh.name.ng) |
 
 Also: the [corridor tester](https://corridors.umoh.name.ng), which runs each rail in the sandbox and shows every request and response, and the [Nuvion documentation](https://docs.nuvion.co).
 
